@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: youtube-telegram-bot
+    env: node
+    plan: free
+    region: singapore  # or oregon, frankfurt
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: NODE_ENV
+        value: production
+      - key: MAX_FILE_SIZE
+        value: 50
+    healthCheckPath: /health
+    autoDeploy: true
